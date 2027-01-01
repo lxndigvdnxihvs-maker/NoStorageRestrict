@@ -21,16 +21,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install SDK packages
-        run: sdkmanager "build-tools;34.0.0" "platforms;android-35"
+      - name: Install Android SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/android"
+          curl -fsSL -o "$RUNNER_TEMP/android/build-tools.zip" \
+            https://dl.google.com/android/repository/build-tools_r34-linux.zip
+          curl -fsSL -o "$RUNNER_TEMP/android/platform.zip" \
+            https://dl.google.com/android/repository/platform-35_r01.zip
+          unzip -q "$RUNNER_TEMP/android/build-tools.zip" -d "$RUNNER_TEMP/android"
+          unzip -q "$RUNNER_TEMP/android/platform.zip" -d "$RUNNER_TEMP/android"
+          echo "BUILD_TOOLS=$RUNNER_TEMP/android/android-14" >> "$GITHUB_ENV"
+          echo "PLATFORM_JAR=$RUNNER_TEMP/android/android-35/android.jar" >> "$GITHUB_ENV"
 
       - name: Build
-        run: |
-          export BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
-          export PLATFORM_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
-          bash build.sh
+        run: bash build.sh
 
       - uses: actions/upload-artifact@v4
         with:
