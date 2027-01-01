@@ -1,0 +1,17 @@
+# build output
+build/
+
+# third-party jars fetched by build.sh
+libs/
+
+# signing material
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+local.properties
+
+# OS
+.DS_Store
